@@ -67,14 +67,14 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <AppBar position="sticky" elevation={0}>
-        <Toolbar sx={{ gap: 1.5, minHeight: { xs: 60, md: 68 } }}>
+        <Toolbar sx={{ gap: { xs: 0.5, sm: 1.5 }, minHeight: { xs: 60, md: 68 } }}>
           {me && (
             <IconButton color="inherit" sx={{ display: { lg: 'none' } }} onClick={() => setDrawer(true)} aria-label="Meniu">
               <MenuRounded />
             </IconButton>
           )}
           <Stack component={RouterLink} to="/materials" direction="row" spacing={1.2}
-                 sx={{ alignItems: 'center', color: 'inherit', textDecoration: 'none', mr: 2 }}>
+                 sx={{ alignItems: 'center', color: 'inherit', textDecoration: 'none', mr: { xs: 0, sm: 2 }, minWidth: 0 }}>
             <Box sx={{ width: 36, height: 36, borderRadius: 2.5, display: 'grid', placeItems: 'center',
               bgcolor: 'rgba(255,255,255,0.16)', border: '1px solid rgba(255,255,255,0.25)' }}>
               <AutoStoriesRounded fontSize="small" />
@@ -105,7 +105,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           <Box sx={{ flexGrow: 1 }} />
 
           {me ? (
-            <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
+            <Stack direction="row" spacing={{ xs: 0, sm: 0.5 }} sx={{ alignItems: 'center', flexShrink: 0 }}>
               <Button component={RouterLink} to="/materials/new" variant="contained" color="secondary"
                       startIcon={<CloudUploadRounded />} sx={{ display: { xs: 'none', sm: 'inline-flex' }, mr: 1 }}>
                 Įkelti
