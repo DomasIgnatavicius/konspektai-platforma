@@ -1,0 +1,21 @@
+/* Markdown turinio (konspektų, kortelių) tipografija */
+.markdown { line-height: 1.7; overflow-wrap: anywhere; }
+.markdown > :first-child { margin-top: 0; }
+.markdown h1, .markdown h2, .markdown h3, .markdown h4 {
+  font-family: 'Plus Jakarta Sans Variable', 'Inter Variable', sans-serif; line-height: 1.3; margin: 1.4em 0 0.5em;
+}
+.markdown h1 { font-size: 1.75rem; } .markdown h2 { font-size: 1.4rem; } .markdown h3 { font-size: 1.15rem; }
+.markdown p, .markdown ul, .markdown ol { margin: 0 0 0.9em; }
+.markdown a { color: inherit; text-decoration-color: currentColor; }
+.markdown code { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.9em; padding: 0.1em 0.35em;
+  border-radius: 6px; background: rgba(127, 127, 160, 0.16); }
+.markdown pre { padding: 14px 16px; border-radius: 12px; overflow: auto; background: rgba(20, 24, 60, 0.92); color: #E8EAFF; }
+.markdown pre code { background: none; padding: 0; color: inherit; }
+.markdown blockquote { margin: 0 0 1em; padding: 0.25em 1em; border-left: 4px solid #F5A524; opacity: 0.9; }
+.markdown table { border-collapse: collapse; margin: 0 0 1em; width: 100%; }
+.markdown th, .markdown td { border: 1px solid rgba(127, 127, 160, 0.35); padding: 6px 10px; text-align: left; }
+.markdown th { background: rgba(127, 127, 160, 0.12); }
+.markdown img { max-width: 100%; border-radius: 8px; }
+
+/* Kortelės apvertimas mokymosi režime */
+.flip-card { perspective: 1200px; }

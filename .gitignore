@@ -1,0 +1,18 @@
+# Build output
+target/
+dist/
+node_modules/
+*.tsbuildinfo
+
+# Local runtime data (H2 database, uploaded files)
+data/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS / logs
+.DS_Store
+Thumbs.db
+*.log

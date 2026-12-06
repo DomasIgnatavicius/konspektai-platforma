@@ -1,0 +1,59 @@
+spring:
+  application:
+    name: konspektai
+  datasource:
+    # Kūrimo aplinka: įterptinė H2 duomenų bazė faile ./data/db (PostgreSQL suderinamumo režimas).
+    url: jdbc:h2:file:./data/db/konspektai;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  servlet:
+    multipart:
+      # Leidžiama šiek tiek daugiau nei 50 MB, kad per didelį failą atmestų programa su aiškiu pranešimu.
+      max-file-size: 60MB
+      max-request-size: 61MB
+
+server:
+  port: 8080
+  tomcat:
+    max-swallow-size: -1
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+
+app:
+  # Naudotojo sąsajos (conspect-sharing-ui) adresas – nuorodoms el. laiškuose.
+  ui-url: ${APP_UI_URL:http://localhost:5173}
+  storage:
+    dir: ./data/files
+  # Kūrimo pašto dėžutė /dev/mailbox (gamyboje išjungti).
+  dev-mailbox: true
+  # Gamyboje (už TLS) įjungti – HTTP užklausos nukreipiamos į HTTPS (2NFR).
+  require-https: false
+  scanner:
+    mode: signature
+  admin:
+    email: admin@konspektai.local
+    # Slaptažodis imamas iš aplinkos kintamojo; jei nenurodytas – sugeneruojamas ir parodomas žurnale.
+    password: ${APP_ADMIN_PASSWORD:}
+  reminders:
+    enabled: true
+    interval-ms: 60000
+
+logging:
+  level:
+    org.hibernate.SQL: warn
+
+---
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/konspektai}
+    username: ${DB_USER:konspektai}
+    password: ${DB_PASSWORD:}
